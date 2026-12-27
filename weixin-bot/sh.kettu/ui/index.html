@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="head">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path
+              d="M11.6 7C6.9 7 3 10.1 3 14c0 2.2 1.3 4.2 3.4 5.5L5.7 22l3-1.6c.9.2 1.9.4 2.9.4.4 0 .7 0 1.1-.1-.3-.8-.4-1.6-.4-2.4 0-4 3.7-7.2 8.3-7.2h.6C20.4 8.9 16.3 7 11.6 7Z"
+              fill="currentColor"
+            />
+            <path
+              d="M29 18.6c0-3.2-3.2-5.8-7.1-5.8-4 0-7.1 2.6-7.1 5.8s3.2 5.8 7.1 5.8c.8 0 1.6-.1 2.3-.3l2.4 1.3-.6-2c1.8-1.1 3-2.8 3-4.8Z"
+              fill="currentColor"
+              opacity=".75"
+            />
+            <circle cx="8.6" cy="12.4" r="1.05" fill="var(--bg-surface, #fff)" />
+            <circle cx="14.6" cy="12.4" r="1.05" fill="var(--bg-surface, #fff)" />
+            <circle cx="19.6" cy="18.2" r=".9" fill="var(--bg-surface, #fff)" />
+            <circle cx="24.6" cy="18.2" r=".9" fill="var(--bg-surface, #fff)" />
+          </svg>
+        </div>
+        <div class="head-text">
+          <h1 data-i18n="title">WeChat login</h1>
+          <p class="muted" data-i18n="subtitle">
+            Scan with WeChat to get the bot ID and token for a Bot's WeChat connection.
+          </p>
+        </div>
+      </header>
+
+      <section id="state-idle" class="state" hidden>
+        <ol class="steps" id="steps-idle"></ol>
+        <button id="start" class="button primary" type="button" data-i18n="generate">Generate QR code</button>
+      </section>
+
+      <section id="state-qr" class="state qr-state" hidden>
+        <div class="qr-card">
+          <div id="qr" class="qr" role="img" aria-label="WeChat login QR code"></div>
+        </div>
+        <div class="qr-side">
+          <p id="qr-status" class="status" role="status" aria-live="polite"></p>
+          <p class="muted small" data-i18n="approved">Open WeChat on your phone and scan this code to log in.</p>
+          <div id="pin-box" class="pin-box" hidden>
+            <label for="pin" data-i18n="pinLabel">Number shown on your phone</label>
+            <form id="pin-form" class="pin-row" autocomplete="off">
+              <input
+                id="pin"
+                class="field"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="12"
+                autocomplete="one-time-code"
+              />
+              <button id="pin-submit" class="button primary" type="submit" data-i18n="pinSubmit">Continue</button>
+            </form>
+            <p id="pin-error" class="error small" role="alert" hidden></p>
+          </div>
+          <button id="restart" class="button quiet" type="button" data-i18n="newQr">New QR code</button>
+        </div>
+      </section>
+
+      <section id="state-done" class="state" hidden>
+        <p class="ok-line" id="done-note"></p>
+        <div class="cred">
+          <label for="out-bot-id" data-i18n="botId">Bot ID</label>
+          <textarea id="out-bot-id" class="field mono" rows="1" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="cred">
+          <label for="out-token" data-i18n="botToken">Bot token</label>
+          <textarea id="out-token" class="field mono secret" rows="2" readonly spellcheck="false"></textarea>
+          <p class="muted small" data-i18n="tokenHint">
+            Click the box to select it all, then copy it. Keep the token private.
+          </p>
+        </div>
+        <div class="cred">
+          <label for="out-base" data-i18n="apiBase">API address</label>
+          <textarea id="out-base" class="field mono" rows="1" readonly spellcheck="false"></textarea>
+        </div>
+        <ol class="steps" id="steps-done"></ol>
+        <button id="again" class="button" type="button" data-i18n="again">Log in again</button>
+      </section>
+
+      <section id="state-error" class="state" hidden>
+        <p id="error-text" class="error" role="alert"></p>
+        <button id="retry" class="button primary" type="button" data-i18n="retry">Try again</button>
+      </section>
+    </main>
+    <script src="./qrcode.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

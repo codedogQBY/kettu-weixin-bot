@@ -1,0 +1,116 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "weixin-bot",
+  "version": "1.0.0",
+  "description": "Chat with your Kettu Bots in WeChat",
+  "author": { "name": "codedogQBY" },
+  "homepage": "https://github.com/codedogQBY/kettu-weixin-bot",
+  "repository": "https://github.com/codedogQBY/kettu-weixin-bot",
+  "license": "MIT",
+  "keywords": ["kettu", "bot", "bot-channel", "weixin", "wechat", "messaging"],
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "category": "bots",
+      "kettu": ">=0.1.106 || 0.0.0",
+      "title": { "en": "WeChat Bot", "zh-CN": "微信 Bot 渠道" },
+      "description": {
+        "en": "Chat with your Kettu Bots in WeChat, no public server",
+        "zh-CN": "在微信里和 Kettu Bots 对话，无需公网服务器"
+      },
+      "script": "./sh.kettu/main.js",
+      "api": 1,
+      "permissions": ["bots.bridge", "network:*.weixin.qq.com"],
+      "botChannels": [
+        {
+          "id": "weixin",
+          "shortLabel": "WX",
+          "title": { "en": "WeChat", "zh-CN": "微信" },
+          "description": {
+            "en": "Official WeChat iLink (ClawBot) long polling directly from this computer — no public callback needed.",
+            "zh-CN": "本机直连微信 iLink（ClawBot）官方长轮询，无需公网回调地址。"
+          },
+          "capabilities": {
+            "direct": true,
+            "group": false,
+            "pairing": true,
+            "replyModes": ["summary", "full"],
+            "proactiveSend": true
+          },
+          "roles": [
+            {
+              "id": "member",
+              "title": { "en": "Everyone else", "zh-CN": "其他人" },
+              "description": {
+                "en": "Anyone else who writes to the bot.",
+                "zh-CN": "给这个机器人发消息的其他人。"
+              },
+              "default": "ignore"
+            }
+          ],
+          "connection": {
+            "noun": { "en": "WeChat bot", "zh-CN": "微信机器人" },
+            "help": {
+              "en": "Open the plugin page, scan the QR code with WeChat to get the bot ID and token, then paste them here. Each Kettu Bot needs its own WeChat bot.",
+              "zh-CN": "打开插件页，用微信扫码登录后取得 Bot ID 和 Token，再粘贴到这里。每个 Bot 用自己扫码绑定的微信 Bot。"
+            },
+            "fields": [
+              {
+                "key": "botId",
+                "type": "string",
+                "required": true,
+                "title": { "en": "Bot ID", "zh-CN": "Bot ID" },
+                "description": {
+                  "en": "The ilink_bot_id shown after scanning, such as abc123@im.bot.",
+                  "zh-CN": "扫码登录后显示的 ilink_bot_id，例如 abc123@im.bot。"
+                }
+              },
+              {
+                "key": "botToken",
+                "type": "secret",
+                "required": true,
+                "title": { "en": "Bot token", "zh-CN": "Bot Token" },
+                "description": {
+                  "en": "The bot_token shown after scanning. Kept in this computer's key store.",
+                  "zh-CN": "扫码登录后显示的 bot_token，存在这台电脑的钥匙串里。"
+                }
+              },
+              {
+                "key": "apiBaseUrl",
+                "type": "url",
+                "title": { "en": "API address", "zh-CN": "API 地址" },
+                "description": {
+                  "en": "Keep the default unless the login result shows another baseurl.",
+                  "zh-CN": "一般保持默认；扫码结果里的 baseurl 不同时再改。"
+                },
+                "default": "https://ilinkai.weixin.qq.com"
+              }
+            ],
+            "ownerIdentity": "connection"
+          }
+        }
+      ],
+      "views": [
+        {
+          "id": "login",
+          "kind": "custom",
+          "title": { "en": "WeChat login", "zh-CN": "微信扫码登录" },
+          "description": {
+            "en": "Scan a QR code with WeChat to get the bot ID and token for a Bot's connection.",
+            "zh-CN": "用微信扫码登录，取得连接 Bot 所需的 Bot ID 和 Token。"
+          },
+          "icon": "comment",
+          "page": true,
+          "entry": "./sh.kettu/ui/index.html",
+          "fallback": "status"
+        },
+        {
+          "id": "status",
+          "kind": "page",
+          "title": { "en": "WeChat Bot setup & status", "zh-CN": "微信 Bot 配置指引与状态" },
+          "icon": "comment"
+        }
+      ]
+    }
+  }
+}

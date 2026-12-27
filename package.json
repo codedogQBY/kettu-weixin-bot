@@ -1,0 +1,10 @@
+{
+  "name": "kettu-weixin-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WeChat (iLink / ClawBot) Bot channel plugin for Kettu",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
